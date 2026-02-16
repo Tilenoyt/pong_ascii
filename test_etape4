@@ -1,0 +1,26 @@
+from models import Vec2, Paddle, Ball, World
+
+def main():
+     w = World(
+         width=20, height=10,
+         left=Paddle(x=1, y=3, height=3),
+         right=Paddle(x=18, y=3, height=3),
+         ball=Ball(pos=Vec2(5,5), vel=Vec2(1,0))
+     )
+     assert w.inside_y(0) is True
+     assert w.inside_y(9) is True
+     assert w.inside_y(10) is False
+
+     w.ball.pos.x = -1
+     assert w.point_scored() == "RIGHT"
+
+     w.ball.pos.x = 20
+     assert w.point_scored() == "LEFT"
+
+     w.ball.pos.x = 10
+     assert w.point_scored() is None
+
+     print("OK étape 4")
+
+if __name__ == "__main__":
+     main()
